@@ -1,69 +1,41 @@
 "use client";
 
-import { motion } from "motion/react";
-import { Mail, Github, Linkedin, ExternalLink, ArrowUpRight } from "lucide-react";
 import { siteConfig } from "@/data/portfolio";
+
+// No backend: the form opens the visitor's mail app with the message filled in.
+function send(e: React.FormEvent<HTMLFormElement>) {
+  e.preventDefault();
+  const d = new FormData(e.currentTarget);
+  const subject = `Hello from ${d.get("name")}`;
+  const body = `${d.get("message")}
+
+— ${d.get("name")} (${d.get("email")})`;
+  window.location.href = `mailto:${siteConfig.email}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
+}
 
 export default function Contact() {
   return (
-    <section id="contact" className="py-16 px-6">
-      <div className="max-w-3xl mx-auto text-center">
-        <motion.div
-          initial={{ opacity: 0, filter: "blur(6px)" }}
-          whileInView={{ opacity: 1, filter: "blur(0px)" }}
-          viewport={{ once: true, margin: "-80px" }}
-          transition={{ duration: 0.6 }}
-        >
-          <p className="text-xs font-semibold text-accent uppercase tracking-wider mb-4 font-mono">
-            What&apos;s Next?
-          </p>
-          <h2 className="text-4xl sm:text-5xl font-bold mb-4 font-display">
-            Let&apos;s Build Together
-            <span className="gradient-text">.</span>
-          </h2>
-          <p className="text-muted mb-10 max-w-md mx-auto text-[15px] leading-relaxed">
-            Open to connecting about payment systems, AI automation, developer
-            growth, or your next big project.
-          </p>
-        </motion.div>
-
-        <motion.a
-          href={`mailto:${siteConfig.email}`}
-          initial={{ opacity: 0, y: 15 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true, margin: "-80px" }}
-          transition={{ duration: 0.5, delay: 0.1 }}
-          className="group inline-flex items-center gap-2 px-8 py-3.5 bg-accent cta-btn rounded-full font-medium text-sm hover:shadow-lg hover:shadow-accent/20 transition-all duration-300 mb-10"
-        >
-          <Mail size={16} />
-          Discuss a Role
-          <ArrowUpRight size={14} className="group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-transform" />
-        </motion.a>
-
-        <motion.div
-          initial={{ opacity: 0, y: 15 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true, margin: "-80px" }}
-          transition={{ duration: 0.5, delay: 0.2 }}
-          className="flex items-center justify-center gap-4"
-        >
-          {[
-            { href: siteConfig.links.github, icon: Github, label: "GitHub" },
-            { href: siteConfig.links.linkedin, icon: Linkedin, label: "LinkedIn" },
-            { href: siteConfig.links.linktree, icon: ExternalLink, label: "Linktree" },
-          ].map(({ href, icon: Icon, label }) => (
-            <a
-              key={label}
-              href={href}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="glass card-hover p-3 text-muted hover:text-accent transition-colors"
-              aria-label={label}
-            >
-              <Icon size={18} />
-            </a>
-          ))}
-        </motion.div>
+    <section id="contact" className="t t-l t-pink">
+      <div className="wrap contact">
+        <div className="contact-left">
+          <span className="sec-tag"><svg aria-hidden="true"><use href="#i-plane" /></svg>contact</span><h2>Building something that has to work?</h2>
+          <p>drop a note — I reply within a day or two</p>
+          <div className="socials">
+            <a href={siteConfig.links.linkedin} target="_blank" rel="noopener noreferrer">LinkedIn ↗</a>
+            <a href={siteConfig.links.github} target="_blank" rel="noopener noreferrer">GitHub ↗</a>
+            <a href={siteConfig.links.x} target="_blank" rel="noopener noreferrer">X ↗</a>
+            <a href={siteConfig.links.medium} target="_blank" rel="noopener noreferrer">Medium ↗</a>
+            <a href={siteConfig.links.linktree} target="_blank" rel="noopener noreferrer">Linktree ↗</a>
+          </div>
+        </div>
+        <form className="form" onSubmit={send}><span className="tape"></span>
+          <svg className="prop sticker wiggle" viewBox="0 0 100 80" width="110" style={{right: "-36px", top: "-62px"}} aria-hidden="true"><path d="M4 38 L96 4 L70 74 L48 50 Z" fill="#fff" stroke="#1E1B16" strokeWidth="4" strokeLinejoin="round" /><path d="M96 4 L48 50 L44 72 L58 56" fill="#DCE9F7" stroke="#1E1B16" strokeWidth="4" strokeLinejoin="round" /></svg>
+          <label htmlFor="c-name">your name</label><input id="c-name" name="name" className="in" required maxLength={100} autoComplete="name" />
+          <label htmlFor="c-email">your email</label><input id="c-email" name="email" type="email" className="in" required maxLength={200} autoComplete="email" />
+          <label htmlFor="c-msg">what are we building?</label><textarea id="c-msg" name="message" className="in big" required maxLength={2000} />
+          <button className="btn" type="submit">send it!</button>
+          <div className="alt">or email <a href={`mailto:${siteConfig.email}`}>{siteConfig.email}</a></div>
+        </form>
       </div>
     </section>
   );

@@ -1,77 +1,25 @@
-"use client";
-
-import { motion } from "motion/react";
 import Image from "next/image";
-import { aboutData } from "@/data/portfolio";
-
-const itemVariants = {
-  hidden: { opacity: 0, y: 20 },
-  visible: { opacity: 1, y: 0, transition: { duration: 0.5, ease: "easeOut" as const } },
-};
 
 export default function About() {
   return (
-    <section id="about" className="py-16 px-6">
-      <div className="max-w-5xl mx-auto">
-        <h2 className="text-3xl font-bold mb-12 font-display">
-          <span className="block w-8 h-0.5 rounded-full bg-gradient-to-r from-accent to-accent-secondary mb-3" />
-          About Me
-          <span className="gradient-text">.</span>
-        </h2>
-
-        <div className="grid md:grid-cols-[1fr_280px] gap-8 md:gap-12 items-start">
-          <div>
-            {/* First paragraph renders immediately for LCP */}
-            <p className="text-muted leading-relaxed mb-4 text-[15px]">
-              {aboutData.summary[0]}
-            </p>
-            {aboutData.summary.slice(1).map((paragraph, i) => (
-              <motion.p
-                key={i}
-                initial="hidden"
-                whileInView="visible"
-                viewport={{ once: true, margin: "-80px" }}
-                variants={itemVariants}
-                className="text-muted leading-relaxed mb-4 text-[15px]"
-              >
-                {paragraph}
-              </motion.p>
-            ))}
-
-            {/* Stats */}
-            <motion.div
-              initial="hidden"
-              whileInView="visible"
-              viewport={{ once: true, margin: "-80px" }}
-              variants={itemVariants}
-              className="grid grid-cols-2 sm:grid-cols-4 gap-4 mt-10"
-            >
-              {aboutData.stats.map((stat) => (
-                <div
-                  key={stat.label}
-                  className="glass card-hover p-4 text-center"
-                >
-                  <p className="text-2xl font-bold gradient-text">
-                    {stat.value}
-                  </p>
-                  <p className="text-xs text-muted mt-1">{stat.label}</p>
-                </div>
-              ))}
-            </motion.div>
-          </div>
-
-          {/* Profile photo */}
-          <div className="flex justify-center md:block">
-            <div className="relative w-40 h-48 md:w-64 md:h-72 rounded-2xl overflow-hidden glass p-1">
-              <Image
-                src="/images/profile.jpeg"
-                alt="Mohit Kadwe — Full Stack Engineer"
-                fill
-                priority
-                className="object-cover rounded-xl"
-                sizes="(max-width: 768px) 160px, 256px"
-              />
-            </div>
+    <section id="about" className="about2 t t-d t-green">
+      <div className="ruler" aria-hidden="true"></div>
+      <svg className="prop sticker wiggle hide-m" viewBox="0 0 110 120" width="96" style={{right: "5%", top: "70px", transform: "rotate(8deg)"}} aria-hidden="true"><use href="#chai" /></svg>
+      <div className="wrap about2-grid">
+        <div className="about2-left">
+          <figure className="polaroid big"><span className="tape"></span><Image src="/images/profile.jpeg" alt="Mohit Kadwe" width={1280} height={960} style={{height: "380px", objectPosition: "28% 40%"}} /><figcaption>hi, that&apos;s me again</figcaption></figure>
+          <ul className="about-tags">
+            <li>📍 India · remote</li><li>🛡 owns Fortress</li><li>🏦 3 months in Riyadh</li><li>🎓 100+ devs mentored</li>
+          </ul>
+        </div>
+        <div className="about2-right">
+          <span className="sec-tag">about me</span>
+          <h2>Mohit &amp; the work</h2>
+          <p className="lead">I build products end to end, from React components to APIs and database design. I like systems that scale, stay reliable, and <mark>disappear into the background</mark> for the people using them.</p>
+          <p>At NymCard I took <b>Fortress</b>, our in-house fraud engine, from MVP to production. I now own it and guide 2 engineers. I also spent 3 months on-site in Riyadh with SAB Bank and Amazon teams, shipping BNPL in a strict banking setup.</p>
+          <div className="idx-cards">
+            <div className="idx blue"><span className="tape"></span><h3>how I work</h3><p>Ship the boring version first. Measure. Then make it fast.</p></div>
+            <div className="idx pink"><span className="tape"></span><h3>outside work</h3><p>My own products, and mentoring at 10x Academy, FunctionUp, PW Skills and Wiingy.</p></div>
           </div>
         </div>
       </div>

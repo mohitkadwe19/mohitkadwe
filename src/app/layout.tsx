@@ -1,22 +1,30 @@
 import type { Metadata, Viewport } from "next";
-import { Geist, Geist_Mono, Sora } from "next/font/google";
+import { Caveat_Brush, Gochi_Hand, JetBrains_Mono, Quicksand } from "next/font/google";
 import { siteConfig } from "@/data/portfolio";
-import "./globals.css";
+import "./scrapbook.css";
 
-const geistSans = Geist({
-  variable: "--font-geist-sans",
+const caveat = Caveat_Brush({
+  variable: "--font-caveat",
   subsets: ["latin"],
+  weight: "400",
 });
 
-const geistMono = Geist_Mono({
-  variable: "--font-geist-mono",
+const gochi = Gochi_Hand({
+  variable: "--font-gochi",
   subsets: ["latin"],
+  weight: "400",
 });
 
-const sora = Sora({
-  variable: "--font-sora",
+const quicksand = Quicksand({
+  variable: "--font-quicksand",
   subsets: ["latin"],
-  weight: ["600", "700"],
+  weight: ["400", "500", "600", "700"],
+});
+
+const jetbrains = JetBrains_Mono({
+  variable: "--font-jetbrains",
+  subsets: ["latin"],
+  weight: ["400", "600"],
 });
 
 export const viewport: Viewport = {
@@ -154,21 +162,15 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html lang="en" suppressHydrationWarning>
+    <html lang="en">
       <head>
         <script
           type="application/ld+json"
           dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
         />
-        {/* Prevent flash: apply saved theme before paint */}
-        <script
-          dangerouslySetInnerHTML={{
-            __html: `(function(){try{var t=localStorage.getItem('theme');var d=t==='dark'||(t!=='light'&&window.matchMedia('(prefers-color-scheme:dark)').matches);if(d){document.documentElement.classList.add('dark')}else{document.documentElement.classList.remove('dark')}}catch(e){}})()`,
-          }}
-        />
       </head>
       <body
-        className={`${geistSans.variable} ${geistMono.variable} ${sora.variable} antialiased bg-background text-foreground`}
+        className={`${caveat.variable} ${gochi.variable} ${quicksand.variable} ${jetbrains.variable}`}
       >
         {children}
       </body>

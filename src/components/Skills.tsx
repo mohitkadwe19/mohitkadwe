@@ -1,63 +1,16 @@
-"use client";
-
-import { motion } from "motion/react";
-import { skillsData } from "@/data/portfolio";
-
-const containerVariants = {
-  hidden: {},
-  visible: { transition: { staggerChildren: 0.08 } },
-} as const;
-
-const cardVariants = {
-  hidden: { opacity: 0, scale: 0.92 },
-  visible: { opacity: 1, scale: 1, transition: { duration: 0.4, ease: "easeOut" as const } },
-};
-
 export default function Skills() {
   return (
-    <section id="skills" className="py-16 px-6">
-      <div className="max-w-5xl mx-auto">
-        <motion.h2
-          initial={{ opacity: 0, y: 20 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true, margin: "-80px" }}
-          transition={{ duration: 0.5 }}
-          className="text-3xl font-bold mb-12 font-display"
-        >
-          <span className="block w-8 h-0.5 rounded-full bg-gradient-to-r from-accent to-accent-secondary mb-3" />
-          Technical Skills
-          <span className="gradient-text">.</span>
-        </motion.h2>
-
-        <motion.div
-          className="grid sm:grid-cols-2 lg:grid-cols-3 gap-4"
-          variants={containerVariants}
-          initial="hidden"
-          whileInView="visible"
-          viewport={{ once: true, margin: "-80px" }}
-        >
-          {skillsData.map((category) => (
-            <motion.div
-              key={category.title}
-              variants={cardVariants}
-              className="glass card-hover p-5"
-            >
-              <h3 className="text-xs font-semibold text-accent uppercase tracking-wider mb-3 font-mono">
-                {category.title}
-              </h3>
-              <div className="flex flex-wrap gap-2">
-                {category.skills.map((skill) => (
-                  <span
-                    key={skill}
-                    className="px-3 py-1.5 text-[13px] rounded-lg bg-background text-foreground/80 font-medium border border-card-border hover:border-accent/50 hover:text-accent hover:-translate-y-0.5 transition-all duration-200 cursor-default"
-                  >
-                    {skill}
-                  </span>
-                ))}
-              </div>
-            </motion.div>
-          ))}
-        </motion.div>
+    <section className="t t-l t-yellow">
+      <svg className="corner-ico sticker hide-m" style={{left: "5%", top: "70px", transform: "rotate(-8deg)"}} aria-hidden="true"><use href="#i-wrench" /></svg>
+      <div className="sec-title"><span className="sec-tag"><svg aria-hidden="true"><use href="#i-wrench" /></svg>toolbox</span><h2>What&apos;s in my toolbox</h2></div>
+      <div className="wrap labels" style={{position: "relative"}}>
+        <div className="tty hide-m" style={{right: "6%", top: "30px"}} aria-hidden="true">$ npm test<br /><em>✓ 214 passed</em><br />$ works --on my-machine<br /><em>✓ yes</em></div>
+        <div className="tool-row"><h3>Backend</h3><div><span className="lbl">Node.js</span><span className="lbl">Express</span><span className="lbl">FastAPI</span><span className="lbl">TypeScript</span><span className="lbl">Python</span><span className="lbl">SQL</span></div></div>
+        <div className="tool-row"><h3>Frontend &amp; mobile</h3><div><span className="lbl">React</span><span className="lbl">Next.js</span><span className="lbl">Vue.js</span><span className="lbl">Redux</span><span className="lbl">Tailwind</span><span className="lbl">React Native</span></div></div>
+        <div className="tool-row"><h3>Data</h3><div><span className="lbl">PostgreSQL</span><span className="lbl">MongoDB</span><span className="lbl">MySQL</span><span className="lbl">Redis</span><span className="lbl">Firebase</span></div></div>
+        <div className="tool-row"><h3>Architecture</h3><div><span className="lbl">System design</span><span className="lbl">Microservices</span><span className="lbl">Queues</span><span className="lbl">Caching</span><span className="lbl">Idempotency</span><span className="lbl">Webhooks</span></div></div>
+        <div className="tool-row"><h3>Cloud &amp; tests</h3><div><span className="lbl">AWS</span><span className="lbl">Docker</span><span className="lbl">GitHub Actions</span><span className="lbl">Jest</span><span className="lbl">RTL</span></div></div>
+        <div className="tool-row"><h3>AI &amp; APIs</h3><div><span className="lbl">Azure OpenAI</span><span className="lbl">Google Cloud Vision</span><span className="lbl">Stripe</span><span className="lbl">Google Calendar</span></div></div>
       </div>
     </section>
   );

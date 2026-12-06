@@ -1,116 +1,13 @@
-"use client";
-
-import { motion } from "motion/react";
-import { Trophy, GraduationCap, Users } from "lucide-react";
-import {
-  achievementsData,
-  mentoringData,
-  educationData,
-} from "@/data/portfolio";
-
-const containerVariants = {
-  hidden: {},
-  visible: { transition: { staggerChildren: 0.1 } },
-} as const;
-
-const itemVariants = {
-  hidden: { opacity: 0, y: 20 },
-  visible: { opacity: 1, y: 0, transition: { duration: 0.4, ease: "easeOut" as const } },
-};
-
 export default function Achievements() {
   return (
-    <section id="achievements" className="py-16 px-6">
-      <div className="max-w-5xl mx-auto">
-        <motion.h2
-          initial={{ opacity: 0, y: 20 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true, margin: "-80px" }}
-          transition={{ duration: 0.5 }}
-          className="text-3xl font-bold mb-12 font-display"
-        >
-          <span className="block w-8 h-0.5 rounded-full bg-gradient-to-r from-accent to-accent-secondary mb-3" />
-          Achievements
-          <span className="gradient-text">.</span>
-        </motion.h2>
-
-        <div className="grid lg:grid-cols-2 gap-8">
-          {/* Awards */}
-          <motion.div
-            variants={containerVariants}
-            initial="hidden"
-            whileInView="visible"
-            viewport={{ once: true, margin: "-80px" }}
-          >
-            <h3 className="text-xs font-semibold text-accent uppercase tracking-wider mb-5 font-mono flex items-center gap-2">
-              <Trophy size={14} />
-              Awards & Hackathons
-            </h3>
-            <div className="space-y-3">
-              {achievementsData.map((a) => (
-                <motion.div
-                  key={a.title}
-                  variants={itemVariants}
-                  className="glass card-hover p-4"
-                >
-                  <div className="flex items-start justify-between gap-3">
-                    <div>
-                      <p className="font-semibold text-sm">{a.title}</p>
-                      <p className="text-xs text-muted mt-1">{a.description}</p>
-                    </div>
-                    <span className="text-[11px] font-mono font-medium text-accent bg-accent/10 px-2.5 py-1 rounded-full shrink-0">
-                      {a.year}
-                    </span>
-                  </div>
-                </motion.div>
-              ))}
-            </div>
-          </motion.div>
-
-          <motion.div
-            className="space-y-8"
-            variants={containerVariants}
-            initial="hidden"
-            whileInView="visible"
-            viewport={{ once: true, margin: "-80px" }}
-          >
-            {/* Education */}
-            <div>
-              <h3 className="text-xs font-semibold text-accent uppercase tracking-wider mb-5 font-mono flex items-center gap-2">
-                <GraduationCap size={14} />
-                Education
-              </h3>
-              <motion.div variants={itemVariants} className="glass card-hover p-4">
-                <p className="font-semibold text-sm">{educationData.degree}</p>
-                <p className="text-xs text-muted mt-1">
-                  {educationData.institution}
-                </p>
-                <p className="text-xs text-muted/70 mt-1">
-                  {educationData.location} &middot; {educationData.period}
-                </p>
-              </motion.div>
-            </div>
-
-            {/* Mentoring */}
-            <div>
-              <h3 className="text-xs font-semibold text-accent uppercase tracking-wider mb-5 font-mono flex items-center gap-2">
-                <Users size={14} />
-                Mentoring
-              </h3>
-              <motion.div variants={itemVariants} className="glass card-hover p-4">
-                <div className="flex items-start justify-between gap-3">
-                  <div>
-                    <p className="font-semibold text-sm">{mentoringData.title}</p>
-                    <p className="text-xs text-muted mt-1">{mentoringData.description}</p>
-                  </div>
-                  <span className="text-[11px] font-mono font-medium text-accent bg-accent/10 px-2.5 py-1 rounded-full shrink-0">
-                    {mentoringData.period}
-                  </span>
-                </div>
-              </motion.div>
-            </div>
-          </motion.div>
-        </div>
+    <section className="cork t t-l t-yellow">
+      <svg className="corner-ico sticker hide-m" style={{right: "5%", top: "70px", transform: "rotate(8deg)"}} aria-hidden="true"><use href="#i-star" /></svg>
+      <div className="sec-title"><span className="sec-tag"><svg aria-hidden="true"><use href="#i-star" /></svg>highlights</span><h2>Some good days</h2><p>hackathons, mentoring, team stuff</p></div>
+      <div className="wrap cork-board">
+        <figure className="pin-card" style={{"--r": "-5deg"} as React.CSSProperties}><i className="pin"></i><div className="pc-art y"><b>1st</b><span>place</span></div><figcaption>Rajasthan IT Day Hackathon<small>2023</small></figcaption></figure>
+        <figure className="pin-card" style={{"--r": "3deg", marginTop: "60px"} as React.CSSProperties}><i className="pin b"></i><div className="pc-art bl"><b>SIH</b><span>national finals</span></div><figcaption>Smart India Hackathon<small>2022</small></figcaption></figure>
+        <figure className="pin-card" style={{"--r": "-2deg"} as React.CSSProperties}><i className="pin g"></i><div className="pc-art pk"><b>100+</b><span>devs mentored</span></div><figcaption>10x Academy, FunctionUp, PW Skills, Wiingy</figcaption></figure>
+        <figure className="pin-card" style={{"--r": "5deg", marginTop: "50px"} as React.CSSProperties}><i className="pin"></i><div className="pc-art gr"><b>Final</b><span>Imagine Cup</span></div><figcaption>Microsoft Imagine Cup<small>2021</small></figcaption></figure>
       </div>
     </section>
   );
