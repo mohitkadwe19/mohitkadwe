@@ -491,3 +491,23 @@ html,body{overflow-x:clip}
 @media (max-width:1100px){.nb-row{flex-wrap:wrap;gap:6px 20px}.nb-row b{flex:1 0 100%}.nb-row em{flex:none;text-align:left;order:3}}
 .tool-row div{align-items:flex-start}
 @media (max-width:1100px){.labels .tty{display:none}}
+.hero-me img{height:auto}
+
+/* mobile polish: hero, faq, contact, footer */
+@media (max-width:720px){
+  .hide-m{display:none!important}
+  .hero-row{padding-left:12px;padding-right:12px}
+  .hero-sheet{width:100%;padding:40px 26px 56px}
+  .pill{font-size:16px;padding:5px 12px;white-space:nowrap}
+  .hero-sheet h1{font-size:58px}
+  #faq.t{background:linear-gradient(90deg,transparent 14px,#E8546B 14px 16px,transparent 16px),repeating-linear-gradient(transparent 0 33px,rgba(70,110,190,.3) 33px 35px),var(--c)!important}
+  #faq .faq{padding:0 22px 0 26px}
+  #faq .q{transform:none!important;box-shadow:4px 4px 0 var(--ink)}
+  #contact .prop.wiggle{right:-8px!important;top:-48px!important;width:76px}
+  .foot-links{gap:8px 18px}.foot-links a{font-size:24px}
+  .foot-scene .pop{display:none}
+}
+
+/* hero card: real crumpled-paper scan instead of flat cream */
+.hero-sheet.paper{background:url(/textures/crumple.webp) center/cover,#FFF6DF;background-blend-mode:multiply}
+@media (max-width:720px){.foot .copy{padding:16px 20px 34px;text-align:center;line-height:1.7}.foot .copy a{white-space:nowrap}}
