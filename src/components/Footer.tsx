@@ -19,7 +19,7 @@ export default function Footer() {
             <g filter="url(#paperfx)">
               <path d="M0 250 C60 150 230 130 330 250 L330 330 L0 330Z" fill="#E7B43C" />
               <rect x="0" y="300" width="1440" height="40" fill="#6FAE3A" />
-              <path d="M0 330 L1440 330 L1440 440 L0 440Z" fill="#fafafa" />
+              
               <path d="M0 325 C300 315 700 330 1100 322 C1220 320 1300 345 1180 380 C1000 430 500 430 0 420Z" fill="#6E9FD6" />
               <path d="M-20 400 C10 330 120 330 150 370 C190 330 260 360 250 420 L-20 440Z" fill="#7DBB45" />
               <path d="M380 395 C390 320 470 300 520 340 C560 290 650 300 660 350 C720 330 780 370 760 410 Z" fill="#86C24C" />
