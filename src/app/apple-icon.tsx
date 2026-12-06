@@ -13,21 +13,26 @@ export default function AppleIcon() {
           display: "flex",
           alignItems: "center",
           justifyContent: "center",
-          background: "linear-gradient(135deg, #0f172a, #1e293b)",
-          borderRadius: "40px",
+          background: "#FFF8E7",
         }}
       >
-        <span
+        <div
           style={{
-            fontSize: 90,
-            fontWeight: 800,
-            background: "linear-gradient(135deg, #0284c7, #6366f1)",
-            backgroundClip: "text",
-            color: "transparent",
+            position: "relative",
+            display: "flex",
+            alignItems: "center",
+            justifyContent: "center",
+            width: 128,
+            height: 116,
+            background: "#F5C842",
+            border: "6px solid #1E1B16",
+            boxShadow: "8px 8px 0 #1E1B16",
+            transform: "rotate(-6deg)",
           }}
         >
-          MK
-        </span>
+          <div style={{ position: "absolute", top: -18, left: 34, width: 60, height: 24, background: "#E8318A", opacity: 0.9, transform: "rotate(5deg)" }} />
+          <span style={{ fontSize: 62, fontWeight: 900, color: "#1E1B16", letterSpacing: -2 }}>MK</span>
+        </div>
       </div>
     ),
     { ...size }

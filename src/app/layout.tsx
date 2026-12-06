@@ -60,7 +60,6 @@ export const metadata: Metadata = {
     "Fraud Detection Engineer",
     "Remote Developer",
     "India Software Engineer",
-    "Dubai Developer",
     "kordrun",
     "PostMint",
     "React Native Developer",
